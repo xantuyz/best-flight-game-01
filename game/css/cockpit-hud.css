@@ -1,0 +1,51 @@
+/* Sablewing Post cockpit HUD and menu styling: deep teal panels, coral accents, cream type. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b2e3a; }
+body { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #fff6e6; }
+#flight-deck { position: fixed; inset: 0; }
+#world-canvas, #hud-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud-canvas { pointer-events: none; }
+.panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: linear-gradient(160deg, rgba(7, 42, 54, 0.94), rgba(10, 63, 72, 0.92));
+  border: 2px solid rgba(255, 201, 120, 0.65); border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); padding: 22px 26px; z-index: 5;
+}
+.menu-panel { width: min(880px, 94vw); max-height: 94vh; overflow: auto; }
+.small-panel { width: min(430px, 92vw); text-align: center; }
+.eyebrow { letter-spacing: 0.22em; font-size: 12px; color: #ffc978; margin: 0 0 4px; font-weight: 700; }
+h1 { margin: 0; font-size: clamp(38px, 6vw, 62px); letter-spacing: 0.01em; color: #fff6e6; }
+h1::after { content: ""; display: block; height: 5px; width: 190px; margin-top: 6px;
+  background: linear-gradient(90deg, #ff6f61, #ffc978, #2ec4b6); border-radius: 3px; }
+.tagline { font-size: 17px; line-height: 1.45; max-width: 640px; color: #e8f3ee; }
+.sortie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0 12px; }
+.sortie-card {
+  text-align: left; cursor: pointer; border-radius: 14px; padding: 14px 15px;
+  border: 2px solid rgba(46, 196, 182, 0.55); color: #fff6e6;
+  background: linear-gradient(165deg, rgba(18, 92, 102, 0.95), rgba(9, 52, 66, 0.95));
+  font: inherit; transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.sortie-card:hover, .sortie-card:focus-visible { transform: translateY(-2px); border-color: #ffc978; outline: none; }
+.sortie-card strong { display: block; font-size: 17px; margin-bottom: 6px; color: #ffd9a0; }
+.sortie-card span { display: block; font-size: 13.5px; line-height: 1.4; color: #dcefe9; min-height: 56px; }
+.sortie-card em { display: block; margin-top: 8px; font-style: normal; font-weight: 700; color: #2ec4b6; font-size: 13px; }
+.menu-row { display: flex; gap: 10px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 2px solid #ffc978;
+  background: #ff6f61; color: #fff; font-weight: 800; padding: 10px 18px; margin: 4px 2px; }
+button:hover, button:focus-visible { filter: brightness(1.1); outline: none; }
+.ghost-button { background: rgba(255, 246, 230, 0.08); color: #fff6e6; border-color: rgba(255, 201, 120, 0.7); }
+.controls-help { margin-top: 14px; background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 12px 16px; }
+.controls-help h2 { margin: 0 0 6px; font-size: 16px; color: #ffc978; letter-spacing: 0.08em; }
+.controls-help ul { margin: 0; padding-left: 18px; columns: 2; font-size: 13.5px; line-height: 1.55; }
+.controls-help p { margin: 8px 0 0; font-size: 13.5px; color: #cfe6de; }
+#results-lines { text-align: left; margin: 14px 4px; font-size: 16px; line-height: 1.65; }
+#results-lines .score-total { font-size: 24px; font-weight: 900; color: #ffc978; }
+#results-lines .medal-line { font-weight: 800; color: #2ec4b6; }
+#toast {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 4;
+  background: rgba(7, 42, 54, 0.88); border: 1.5px solid #ffc978; color: #fff6e6;
+  padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 17px;
+  opacity: 0; transition: opacity 0.25s ease; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+@media (max-width: 700px) { .controls-help ul { columns: 1; } .sortie-card span { min-height: 0; } }
