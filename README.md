@@ -1,50 +1,29 @@
-# Sablewing Post
+# Sablewing Aurora Post — 6 sorties, 34 rings & cargo drops, 3 island runways, storm/canyon/aurora-night, stall+fuel+hull+wind model, glass HUD with minimap & radio log
 
 [![make.fun · best-flight-game-20261219-1200](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
-[![make.fun rank](https://make.fun/badge/best-flight-game-20261219-1200/xantuyz/best-flight-game-01/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
-[![make.fun reward](https://make.fun/badge/best-flight-game-20261219-1200/xantuyz/best-flight-game-01/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/xantuyz/best-flight-game-01/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/xantuyz/best-flight-game-01/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
 
-A complete island mail flight game for the desktop browser, built for the
-make.fun "Make the best flight game" bounty. Fly the little cream-and-teal
-amphibian mail plane between volcanic islands at golden hour: thread the
-coral route rings, manage throttle, stall, fuel, hull and crosswind, then
-grease the landing on a lit island strip.
+Pilot the cream-and-teal amphibian mail plane *Sablewing* around a volcanic
+archipelago. Six sorties — Dawn Rings, Crosswind Cargo Drop, Canyon Slalom,
+Storm Approach, Aurora Night Mail and Sunset Engine-Out — plus free flight.
+Thread 34 coral rings, drop the mail crate on the harbour target, sip fuel
+from teal depots, ride storm gusts to a PAPI-guided landing, fly with a goose
+escort under a living aurora, and grease the flare for a silk-landing grade.
 
-## Sorties
+- Flight model: stall with buffet and alarm, energy pitch↔speed exchange,
+  throttle/flap/gear/airbrake drag, crosswind + gusts + storm turbulence,
+  fuel burn, hull damage, ditching, landing grade by fpm/centreline/alignment.
+- Glass HUD: ALT/SPD/HDG tapes, attitude ball, island minimap with rings and
+  runways, wind readout, fuel/hull/throttle bars, co-pilot radio log.
+- Raw WebGL written from scratch (sky/aurora/storm shader, sparkling sea,
+  fog), synthesised WebAudio (engine, wind, rain, chimes, radio blips).
+  No libraries, no network, no external assets.
 
-1. **Dawn Rings** — 8 rings around Sable Bay, then land home.
-2. **Crosswind Cargo** — 10 rings through the river valley and north pass,
-   gusting crosswind and tight fuel with two refill depots.
-3. **Sunset Landing** — engine out at altitude, glide, relight, and fly the
-   lit approach gates into Eastfield.
-4. **Free Flight** — no timer; seeded rings keep appearing.
+Controls: mouse = stick, arrows/A/D pitch & roll, W/S throttle, F flap,
+G gear, Space airbrake, B cargo drop, E relight, C camera, P pause,
+R restart, M mute, 1–7 choose sortie, Enter fly, D demo autopilot.
 
-Scoring combines rings, centreline accuracy, touchdown sink rate, time,
-fuel and hull left, with bronze/silver/gold medals per sortie.
-
-## Controls
-
-- **Mouse** — virtual stick (pitch and roll)
-- **Arrow keys / A D** — pitch and roll, **Q E** rudder
-- **W S** or **Shift Ctrl** — throttle, **Space** airbrake
-- **F** flaps, **G** gear, **C** chase/cockpit camera
-- **P** pause, **R** restart, **M** mute, **Enter** start
-
-## Technology
-
-Hand-written WebGL renderer (no libraries, no network requests, no external
-assets), Canvas 2D instrument HUD with altitude/speed/heading tapes, a
-fixed-timestep flight model with stall, energy management, fuel burn and
-landing grades, seeded procedural archipelago terrain, and a WebAudio
-synth for engine, wind, chimes and alarms. Everything runs from static
-files: open `game/index.html` in a desktop browser, or serve the folder.
-
-## Hand-in
-
-`main.ts` (Node 22) copies `game/` and `screenshots/` to
-`MAKEFUN_OUTPUT_DIR` (or `/output`) and writes `dossier.json` via
-`buildDossier` from `vendor/makefun-game.ts`.
-
-## License
-
-MIT — see `LICENSE`.
+Open `game/index.html` in desktop Chrome, or serve `game/` with any static
+server. `node main.ts` copies `game/` + `screenshots/` to
+`MAKEFUN_OUTPUT_DIR` (or `/output`) and writes `dossier.json`.

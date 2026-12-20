@@ -1,67 +1,43 @@
-// Sablewing Post hand-in: copies game/ and screenshots/ to the output
-// directory and writes dossier.json with the kit's buildDossier, byte for
-// byte deterministic across runs. Node 22 standard library only.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+// Hand-in program: copies game/ and screenshots/ to the output directory
+// and writes dossier.json with buildDossier from vendor/makefun-game.ts.
+// Deterministic: sorted traversal, no timestamps, byte-identical reruns.
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
+const root = dirname(fileURLToPath(import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
-// The output directory itself may be a grader mount point: create it if
-// needed and clear only its old contents, never remove the directory.
-function prepareOutput(dir: string): void {
-  mkdirSync(dir, { recursive: true });
-  for (const entry of readdirSync(dir)) {
-    rmSync(join(dir, entry), { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+// Clear stale contents but never remove the output directory itself.
+for (const entry of readdirSync(out).sort()) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
+
+function copyTreeSorted(from: string, to: string): void {
+  mkdirSync(to, { recursive: true });
+  for (const entry of readdirSync(from, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    const src = join(from, entry.name);
+    const dst = join(to, entry.name);
+    if (entry.isDirectory()) copyTreeSorted(src, dst);
+    else if (entry.isFile()) copyFileSync(src, dst);
   }
 }
 
-// Recursively copy a tree in sorted order so every run writes the same bytes.
-function copyTree(sourceDir: string, targetDir: string): number {
-  let copied = 0;
-  mkdirSync(targetDir, { recursive: true });
-  const entries = readdirSync(sourceDir, { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name));
-  for (const entry of entries) {
-    const source = join(sourceDir, entry.name);
-    const target = join(targetDir, entry.name);
-    if (entry.isDirectory()) {
-      copied += copyTree(source, target);
-    } else if (entry.isFile()) {
-      copyFileSync(source, target);
-      copied++;
-    }
-  }
-  return copied;
+for (const part of ['game', 'screenshots']) {
+  const src = join(root, part);
+  if (!existsSync(src)) throw new Error('missing ' + part + '/ beside main.ts');
+  copyTreeSorted(src, join(out, part));
 }
 
-function requireDirectory(path: string, label: string): void {
-  if (!existsSync(path) || !statSync(path).isDirectory()) {
-    throw new Error(`missing ${label} directory: ${relative(repoRoot, path)}`);
-  }
-}
-
-function main(): void {
-  const gameDir = join(repoRoot, 'game');
-  const screenshotsDir = join(repoRoot, 'screenshots');
-  requireDirectory(gameDir, 'game');
-  requireDirectory(screenshotsDir, 'screenshots');
-
-  prepareOutput(outputDir);
-  const gameFiles = copyTree(gameDir, join(outputDir, 'game'));
-  const screenshotFiles = copyTree(screenshotsDir, join(outputDir, 'screenshots'));
-
-  const dossier = buildDossier(outputDir, {
-    text_max_bytes: 163840,
-    screenshots: { max: 4, max_bytes: 262144 },
-  });
-  writeFileSync(join(outputDir, 'dossier.json'), dossier);
-  console.log(
-    `Sablewing Post: copied ${gameFiles} game files and ` +
-    `${screenshotFiles} screenshots, dossier ${dossier.byteLength} bytes.`,
-  );
-}
-
-main();
+const dossier = buildDossier(root, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 48 * 1024 * 1024,
+  game_path_max_bytes: 1000,
+});
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log('wrote game/, screenshots/ and dossier.json (' + dossier.length + ' bytes) to ' + out);

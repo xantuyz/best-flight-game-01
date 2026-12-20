@@ -1,91 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sablewing Post — island mail flight game</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23ff6f61' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/cockpit-hud.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sablewing Aurora Post — 6 sorties, 34 rings &amp; cargo drops, 3 island runways, storm/canyon/aurora-night</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/glass-hud.css">
 </head>
 <body>
-<main id="flight-deck">
-  <canvas id="world-canvas" aria-label="Sablewing Post 3D flight view"></canvas>
-  <canvas id="hud-canvas" aria-label="Flight instruments: altitude, speed and heading"></canvas>
-
-  <section id="main-menu" class="panel menu-panel">
-    <p class="eyebrow">ISLAND MAIL SERVICE · GOLDEN HOUR ROUTES</p>
-    <h1>Sablewing Post</h1>
-    <p class="tagline">Fly the little amphibian mail plane between volcanic islands.
-      Thread the coral route rings, mind your fuel and hull, and grease the landing.</p>
-    <div class="sortie-grid">
-      <button class="sortie-card" data-sortie="0">
-        <strong>Sortie 1 · Dawn Rings</strong>
-        <span>8 rings around Sable Bay. Learn throttle, bank and the HUD, then land home.</span>
-        <em id="medal-0">No medal yet</em>
-      </button>
-      <button class="sortie-card" data-sortie="1">
-        <strong>Sortie 2 · Crosswind Cargo</strong>
-        <span>10 rings through the river valley. Gusting crosswind, tight fuel, two depots.</span>
-        <em id="medal-1">No medal yet</em>
-      </button>
-      <button class="sortie-card" data-sortie="2">
-        <strong>Sortie 3 · Sunset Landing</strong>
-        <span>Engine coughs out at altitude. Glide, relight, and land on the lit strip.</span>
-        <em id="medal-2">No medal yet</em>
-      </button>
-      <button class="sortie-card" data-sortie="3">
-        <strong>Free Flight</strong>
-        <span>No timer. Seeded rings keep appearing over the whole archipelago.</span>
-        <em>Just fly</em>
-      </button>
-    </div>
-    <div class="menu-row">
-      <button id="demo-button" class="ghost-button">Watch demo flight</button>
-      <button id="sound-button" class="ghost-button">Sound: on</button>
-    </div>
-    <div class="controls-help">
-      <h2>Controls</h2>
-      <ul>
-        <li><b>Mouse</b> virtual stick — move to pitch and roll</li>
-        <li><b>Arrow keys / A D</b> pitch and roll · <b>Q E</b> rudder</li>
-        <li><b>W S</b> or <b>Shift Ctrl</b> throttle · <b>Space</b> airbrake</li>
-        <li><b>F</b> flaps · <b>G</b> gear · <b>C</b> chase / cockpit camera</li>
-        <li><b>P</b> pause · <b>R</b> restart sortie · <b>M</b> mute · <b>Enter</b> start</li>
-      </ul>
-      <p>Stall warning means the wing has quit: lower the nose, add power, let speed build.
-         Land slowly, wings level, on the centreline for the best grade.</p>
-    </div>
-  </section>
-
-  <section id="pause-panel" class="panel small-panel" hidden>
-    <h2>Paused</h2>
-    <p>The mail can wait a moment.</p>
-    <button id="resume-button">Resume flight</button>
-    <button id="restart-button" class="ghost-button">Restart sortie</button>
-    <button id="quit-button" class="ghost-button">Back to menu</button>
-  </section>
-
-  <section id="results-panel" class="panel small-panel" hidden>
-    <p class="eyebrow" id="results-eyebrow">SORTIE COMPLETE</p>
-    <h2 id="results-title">Delivered</h2>
-    <div id="results-lines"></div>
-    <button id="again-button">Fly it again</button>
-    <button id="next-button" class="ghost-button">Next sortie</button>
-    <button id="menu-button" class="ghost-button">Back to menu</button>
-  </section>
-
-  <div id="toast" role="status" aria-live="polite"></div>
-</main>
-<script src="js/terrain-archipelago.js"></script>
-<script src="js/flight-model.js"></script>
+<canvas id="gl-flight-scene" aria-label="Sablewing Aurora Post flight view"></canvas>
+<canvas id="glass-hud-minimap-radio" aria-label="Glass HUD: altitude speed heading tapes, minimap, wind, fuel, hull and co-pilot radio log"></canvas>
+<div id="sortie-menu-six-missions" hidden></div>
+<script src="js/terrain-archipelago-canyon.js"></script>
+<script src="js/flight-model-stall-fuel.js"></script>
+<script src="js/missions-six-sorties.js"></script>
+<script src="js/hud-glass-minimap-radio.js"></script>
+<script src="js/weather-storm-aurora.js"></script>
 <script src="js/aircraft-sablewing.js"></script>
-<script src="js/world-props.js"></script>
-<script src="js/renderer-webgl.js"></script>
-<script src="js/camera-rig.js"></script>
-<script src="js/input-controls.js"></script>
-<script src="js/missions-sorties.js"></script>
-<script src="js/hud-instruments.js"></script>
-<script src="js/audio-synth.js"></script>
+<script src="js/renderer-webgl-sky-sea.js"></script>
+<script src="js/world-props-lighthouses.js"></script>
+<script src="js/camera-chase-cockpit.js"></script>
+<script src="js/input-mouse-keyboard.js"></script>
+<script src="js/audio-synth-radio.js"></script>
 <script src="js/main-loop.js"></script>
 </body>
 </html>
