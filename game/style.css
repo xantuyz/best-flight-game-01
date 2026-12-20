@@ -1,0 +1,67 @@
+/* Monsoon Atlas — board, hangar, chart and overlay styling. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0d2b3d;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eaf6ff; }
+#sky { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.hidden { display: none !important; }
+button { font: inherit; cursor: pointer; border: 1px solid rgba(140,220,255,.55);
+  background: rgba(13,43,61,.9); color: #eaf6ff; border-radius: 9px; padding: 8px 14px; }
+button:hover { background: rgba(28,84,112,.95); border-color: #ffd76a; }
+
+#board { position: fixed; inset: 3.5vh 3.5vw; z-index: 10; display: flex; flex-direction: column;
+  background: linear-gradient(160deg, rgba(8,30,44,.96), rgba(10,44,52,.94));
+  border: 2px solid rgba(140,220,255,.6); border-radius: 18px; padding: 18px 22px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+#board-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+#board-head h1 { font-size: 40px; letter-spacing: 3px; color: #ffd76a;
+  text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+#board-sub { font-size: 16px; color: #bfe3f2; margin-top: 4px; }
+#pilot-card { text-align: right; font-size: 15px; line-height: 1.5; color: #ffe9a8; white-space: nowrap; }
+#board-tabs { display: flex; gap: 8px; margin: 14px 0 12px; flex-wrap: wrap; }
+#board-tabs .tab.active { background: #b5811f; border-color: #ffd76a; color: #fff8e6; font-weight: 700; }
+#board-close { margin-left: auto; background: #2e7d4f; border-color: #7ad88a; font-weight: 700; }
+.tab-page { flex: 1; overflow-y: auto; min-height: 0; padding-right: 4px; }
+#board-foot { margin-top: 10px; font-size: 13.5px; color: #9fc6d8; text-align: center; }
+
+#contract-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+#contract-filters button { padding: 5px 11px; font-size: 14px; border-radius: 20px; }
+#contract-filters button.active { background: #b5811f; border-color: #ffd76a; font-weight: 700; }
+#contract-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 9px; }
+.contract { text-align: left; padding: 11px 14px; line-height: 1.42; border-radius: 12px; }
+.contract b { font-size: 16.5px; color: #ffffff; }
+.contract .meta { font-size: 13.5px; color: #bfe3f2; }
+.contract .pay { color: #ffd76a; font-weight: 700; }
+.contract.current { outline: 2px solid #7ad88a; }
+
+#hangar-grid, #refit-grid, #feat-grid { display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.frame-card, .refit-card, .feat-card { border: 1px solid rgba(140,220,255,.4); border-radius: 12px;
+  padding: 12px 14px; background: rgba(255,255,255,.05); text-align: left; line-height: 1.45; }
+.frame-card.selected { outline: 3px solid #ffd76a; background: rgba(255,215,106,.12); }
+.frame-card h3, .refit-card h3, .feat-card h3 { font-size: 17px; color: #fff; }
+.frame-card .swatch { display: inline-block; width: 26px; height: 14px; border-radius: 4px;
+  margin-right: 8px; vertical-align: -2px; border: 1px solid rgba(255,255,255,.6); }
+.frame-card .stats, .refit-card p, .feat-card p { font-size: 13.5px; color: #bfe3f2; }
+.bar { height: 7px; background: rgba(255,255,255,.15); border-radius: 4px; margin: 3px 0 7px; }
+.bar i { display: block; height: 100%; background: #ffd76a; border-radius: 4px; }
+.refit-card.owned { outline: 2px solid #7ad88a; }
+.feat-card.earned { outline: 2px solid #ffd76a; background: rgba(255,215,106,.13); }
+.feat-card .medal { font-size: 22px; float: right; }
+
+#tab-chart { display: flex; gap: 16px; }
+#chart-canvas { border: 1px solid rgba(140,220,255,.5); border-radius: 12px; background: #16618c; flex: none; }
+#chart-list { overflow-y: auto; font-size: 14.5px; line-height: 1.75; }
+#chart-list b { color: #ffd76a; }
+
+#help, #pause, #debrief { position: fixed; z-index: 20; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); width: min(880px, 92vw);
+  background: rgba(8,30,44,.97); border: 2px solid rgba(140,220,255,.65);
+  border-radius: 18px; padding: 26px 32px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+#help h2, #pause h2, #debrief h2 { color: #ffd76a; font-size: 30px; margin-bottom: 14px; }
+.help-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 18px; }
+.help-cols h3 { color: #8fd8f2; margin-bottom: 8px; }
+.help-cols p { font-size: 15.5px; line-height: 1.55; margin-bottom: 9px; color: #dceef8; }
+#pause, #debrief { text-align: center; width: min(560px, 92vw); }
+#pause p, #debrief p { font-size: 17px; line-height: 1.6; margin-bottom: 18px; white-space: pre-line; }
+#pause button, #debrief button { margin: 0 6px; font-size: 16px; padding: 10px 18px; }
+@media (max-width: 820px) { .help-cols { grid-template-columns: 1fr; } #board-head h1 { font-size: 28px; } }

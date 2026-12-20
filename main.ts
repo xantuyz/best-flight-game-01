@@ -1,43 +1,35 @@
-// Hand-in program: copies game/ and screenshots/ to the output directory
-// and writes dossier.json with buildDossier from vendor/makefun-game.ts.
-// Deterministic: sorted traversal, no timestamps, byte-identical reruns.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+// Monsoon Atlas hand-in program (Node 22, standard library only).
+// Copies the static game/ folder and the screenshots/ folder beside this
+// file into the output directory (MAKEFUN_OUTPUT_DIR, else /output), then
+// writes dossier.json there with the vendored make.fun dossier builder.
+// The game itself is plain HTML/CSS/JavaScript under game/: it opens from
+// game/index.html in desktop Chrome, plays offline, and loads no network
+// resource. Run locally with:  MAKEFUN_OUTPUT_DIR=out node main.ts
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const root = dirname(fileURLToPath(import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(out, { recursive: true });
-// Clear stale contents but never remove the output directory itself.
-for (const entry of readdirSync(out).sort()) {
-  rmSync(join(out, entry), { recursive: true, force: true });
+function copyTreeIntoOutput(name: string): void {
+  const from = join(repoRoot, name);
+  if (!existsSync(from)) throw new Error(`missing ${name}/ beside main.ts`);
+  mkdirSync(join(outputDir, name), { recursive: true });
+  cpSync(from, join(outputDir, name), { recursive: true });
 }
 
-function copyTreeSorted(from: string, to: string): void {
-  mkdirSync(to, { recursive: true });
-  for (const entry of readdirSync(from, { withFileTypes: true })
-    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-    const src = join(from, entry.name);
-    const dst = join(to, entry.name);
-    if (entry.isDirectory()) copyTreeSorted(src, dst);
-    else if (entry.isFile()) copyFileSync(src, dst);
-  }
-}
+mkdirSync(outputDir, { recursive: true });
+copyTreeIntoOutput('game');
+copyTreeIntoOutput('screenshots');
 
-for (const part of ['game', 'screenshots']) {
-  const src = join(root, part);
-  if (!existsSync(src)) throw new Error('missing ' + part + '/ beside main.ts');
-  copyTreeSorted(src, join(out, part));
-}
-
-const dossier = buildDossier(root, {
+const dossierBytes = buildDossier(outputDir, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
-  game_max_bytes: 48 * 1024 * 1024,
+  game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 });
-writeFileSync(join(out, 'dossier.json'), dossier);
-console.log('wrote game/, screenshots/ and dossier.json (' + dossier.length + ' bytes) to ' + out);
+writeFileSync(join(outputDir, 'dossier.json'), dossierBytes);
+console.log(`Monsoon Atlas: game, screenshots and dossier.json (${dossierBytes.length} bytes) written to ${outputDir}`);

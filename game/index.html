@@ -1,27 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sablewing Aurora Post — 6 sorties, 34 rings &amp; cargo drops, 3 island runways, storm/canyon/aurora-night</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/glass-hud.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Atlas — 12 airframes, 18 airstrips, 216 contracts, 14 mission types</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈</text></svg>">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="gl-flight-scene" aria-label="Sablewing Aurora Post flight view"></canvas>
-<canvas id="glass-hud-minimap-radio" aria-label="Glass HUD: altitude speed heading tapes, minimap, wind, fuel, hull and co-pilot radio log"></canvas>
-<div id="sortie-menu-six-missions" hidden></div>
-<script src="js/terrain-archipelago-canyon.js"></script>
-<script src="js/flight-model-stall-fuel.js"></script>
-<script src="js/missions-six-sorties.js"></script>
-<script src="js/hud-glass-minimap-radio.js"></script>
-<script src="js/weather-storm-aurora.js"></script>
-<script src="js/aircraft-sablewing.js"></script>
-<script src="js/renderer-webgl-sky-sea.js"></script>
-<script src="js/world-props-lighthouses.js"></script>
-<script src="js/camera-chase-cockpit.js"></script>
-<script src="js/input-mouse-keyboard.js"></script>
-<script src="js/audio-synth-radio.js"></script>
-<script src="js/main-loop.js"></script>
+<canvas id="sky" width="1280" height="720"></canvas>
+
+<div id="board" class="hidden">
+  <header id="board-head">
+    <div>
+      <h1>MONSOON ATLAS</h1>
+      <p id="board-sub">12 airframes · 18 airstrips · 216 contracts · 14 mission types · 4 storm seasons · 24 refits · 30 feats</p>
+    </div>
+    <div id="pilot-card"></div>
+  </header>
+  <nav id="board-tabs">
+    <button data-tab="contracts" class="tab active">Contracts (216)</button>
+    <button data-tab="hangar" class="tab">Hangar (12 airframes)</button>
+    <button data-tab="chart" class="tab">Atlas Chart (18 airstrips)</button>
+    <button data-tab="refits" class="tab">Refits (24)</button>
+    <button data-tab="feats" class="tab">Feats (30)</button>
+    <button id="board-close">✈ Fly (Tab)</button>
+  </nav>
+  <section id="tab-contracts" class="tab-page">
+    <div id="contract-filters"></div>
+    <div id="contract-list"></div>
+  </section>
+  <section id="tab-hangar" class="tab-page hidden"><div id="hangar-grid"></div></section>
+  <section id="tab-chart" class="tab-page hidden">
+    <canvas id="chart-canvas" width="860" height="520"></canvas>
+    <div id="chart-list"></div>
+  </section>
+  <section id="tab-refits" class="tab-page hidden"><div id="refit-grid"></div></section>
+  <section id="tab-feats" class="tab-page hidden"><div id="feat-grid"></div></section>
+  <footer id="board-foot">Arrows/WASD fly · Shift/Ctrl throttle · Space brake · F flap · G gear · X drop · C photo · V camera · P autopilot · H help · M mute</footer>
+</div>
+
+<div id="help" class="hidden">
+  <h2>How to fly the Monsoon Atlas</h2>
+  <div class="help-cols">
+    <div>
+      <h3>Controls</h3>
+      <p><b>↑/W</b> nose down · <b>↓/S</b> nose up (stick) · <b>←→/A D</b> bank &amp; turn · <b>Q/E</b> rudder</p>
+      <p><b>Shift / Ctrl</b> throttle up/down · <b>Space</b> brake · <b>F</b> flaps · <b>G</b> gear</p>
+      <p><b>X</b> drop crate / water · <b>C</b> recon photo · <b>V</b> camera (chase/cockpit/wing/tower)</p>
+      <p><b>Tab</b> contract board · <b>P</b> autopilot · <b>R</b> restart sortie · <b>Esc</b> pause · <b>M</b> mute</p>
+      <p>Mouse: hold and drag to steer, wheel for throttle. Touch: drag to steer.</p>
+    </div>
+    <div>
+      <h3>Flying well</h3>
+      <p>Rotate at the white arc, climb on throttle, and respect the stall: buffet means nose down and power on.</p>
+      <p>Land into wind, gear down, sink under 3 m/s for an S grade. PAPI 2 white 2 red is the glidepath; the ILS diamond centres on the beam.</p>
+      <p>Thermals under flat-bottomed cumulus lift gliders. The dark storm cell throws turbulence — skirt it or outrun it.</p>
+      <p>Fuel, hull and crosswind turn every contract into decisions. Earn credits, buy refits, chase all 30 feats.</p>
+    </div>
+  </div>
+  <button id="help-close">Back to the sky (H)</button>
+</div>
+
+<div id="pause" class="hidden">
+  <h2>Paused over the archipelago</h2>
+  <p id="pause-line"></p>
+  <button id="pause-resume">Resume (Esc)</button>
+  <button id="pause-board">Contract board (Tab)</button>
+</div>
+
+<div id="debrief" class="hidden">
+  <h2 id="debrief-title">Contract complete</h2>
+  <p id="debrief-body"></p>
+  <button id="debrief-board">Next contract (Tab)</button>
+  <button id="debrief-fly">Keep flying</button>
+</div>
+
+<script src="src/atlas-data.js"></script>
+<script src="src/world-gen.js"></script>
+<script src="src/flight-model.js"></script>
+<script src="src/mission-engine.js"></script>
+<script src="src/audio-synth.js"></script>
+<script src="src/render3d.js"></script>
+<script src="src/hud-panels.js"></script>
+<script src="src/main-loop.js"></script>
 </body>
 </html>
